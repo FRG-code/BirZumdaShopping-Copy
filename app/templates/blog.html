@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bir Zumda - Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static '/css/style.css' %}">
+</head>
+<body>
+<header>
+    <div class="container navbar">
+        <a href="{% url 'index' %}" class="logo"><i class="fa-solid fa-bolt"></i> Bir Zumda</a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="{% url 'index' %}">Bosh sahifa</a></li>
+            <li><a href="{% url 'mahsulotlar' %}">Mahsulotlar</a></li>
+            <li><a href="{% url 'blog' %}">Blog</a></li>
+            <li><a href="{% url 'biz-haqimizda' %}">Biz haqimizda</a></li>
+            <li><a href="{% url 'aloqa' %}">Aloqa</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="#" id="theme-toggle" title="Tungi rejim"><i class="fa-solid fa-moon"></i></a>
+            <a href="{% url 'mahsulotlar' %}"><i class="fa-solid fa-search"></i></a>
+            <a href="#" title="Shaxsiy kabinet"><i class="fa-regular fa-user"></i></a>
+            <a href="#" style="position: relative;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-badge-count">2</span>
+            </a>
+            <div class="mobile-toggle" id="mobile-menu-btn"><i class="fa-solid fa-bars-staggered"></i></div>
+        </div>
+    </div>
+</header>
+
+<main class="page-section">
+    <div class="container">
+        <div class="section-title">
+            <h1>Texnologiyalar Olami</h1>
+            <p>Texnika tanlash bo'yicha foydali maslahatlar va yangiliklar</p>
+            <div class="line"></div>
+        </div>
+
+        <div class="blog-grid">
+            {% for post in posts %}
+                <article class="blog-card">
+                    <a href="#" class="blog-img">
+                        {% if post.image %}
+                            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                        {% endif %}
+                    </a>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fa-solid fa-calendar-day"></i> {{ post.date }}</span>
+                            <span style="color:var(--text-gray)"><i class="fa-solid fa-user-edit"></i> Admin</span>
+                        </div>
+                        <h3 class="blog-title"><a href="#">{{ post.title }}</a></h3>
+                        <p class="blog-desc">{{ post.description }}</p>
+                        <a href="#" class="read-more">O'qishni davom ettirish <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a class="page-btn" href="?page={{ page_obj.previous_page_number }}">&laquo;</a>
+            {% endif %}
+
+            {% for page in page_obj.paginator.page_range %}
+                {% if page == page_obj.number %}
+                    <a class="page-btn active" href="#">{{ page }}</a>
+                {% else %}
+                    <a class="page-btn" href="?page={{ page }}">{{ page }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a class="page-btn" href="?page={{ page_obj.next_page_number }}">&raquo;</a>
+            {% endif %}
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="{% url 'index' %}" class="logo"><i class="fa-solid fa-bolt"></i> Bir Zumda</a>
+                <p style="margin-top: 15px;">O'zbekistondagi eng tezkor va ishonchli maishiy texnika xarid qilish platformasi.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Kompaniya</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'biz-haqimizda' %}">Biz haqimizda</a></li>
+                    <li><a href="{% url 'mahsulotlar' %}">Do'konlarimiz</a></li>
+                    <li><a href="{% url 'blog' %}">Blog va Yangiliklar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Mijozlarga</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'aloqa' %}">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Yangiliklarga obuna</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Emailingiz" required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bir Zumda MChJ. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+</footer>
+<script src="{% static '/js/app.js' %}"></script>
+</body>
+</html>
